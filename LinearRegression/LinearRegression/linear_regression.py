@@ -27,6 +27,7 @@ class linearRegration():
                 y_pred = xi @ self.weight + self.base
 
                 error = y_pred - target[i]
+                
                 errors.append(error)
 
                 gra += error * xi   
