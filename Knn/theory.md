@@ -118,4 +118,4 @@ Conclusion
         ◦ Choice of K
         ◦ Distance metric
         ◦ Feature scaling
-Despite its simplicity, KNN can be very effective for small datasets.
+Despite its simplicity, KNN can be very effective for small datasets
