@@ -11,10 +11,10 @@ What We Will Learn:
 
 Our Dataset Example:
 Size (m)	Rooms	Price ($)
-30	2	10,000
-40	2	20,000
-45	4	25,000
-60	6	30,000
+30	          2	    10,000
+40            2	    20,000
+45	          4  	25,000
+60	          6	    30,000
 
 We want to predict prices for these new houses:
 
