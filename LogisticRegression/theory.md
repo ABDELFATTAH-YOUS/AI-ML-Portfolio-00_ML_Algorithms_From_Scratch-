@@ -1,100 +1,99 @@
-# Logistic Regression from Scratch 
+# Logistic Regression
 
-Logistic Regression is one of the most fundamental machine learning algorithms used for **binary classification** problems.  
-Unlike Linear Regression, which predicts continuous values, Logistic Regression predicts **categorical outcomes**.
+Today we'll explore **Logistic Regression** – one of the fundamental machine learning algorithms for classification tasks.
+
+Logistic Regression is a supervised machine learning algorithm used for **binary classification problems**.  
+Unlike Linear Regression which predicts continuous values, Logistic Regression predicts categorical outcomes like:
+
+- Alive (1) vs. Deceased (0)
+- Happy (1) vs. Sad (0)
+- Malignant (1) vs. Benign (0)
 
 ---
 
-## Examples of Binary Classification
-- Alive (1) vs Deceased (0)
-- Happy (1) vs Sad (0)
-- Malignant (1) vs Benign (0)
+## The Algorithm Process
 
----
+After data preprocessing (cleaning, encoding categorical features, and scaling), the model:
 
-##  How Logistic Regression Works
+- Initializes random weights (**w**) and bias (**b**)
+- Computes the linear combination  
 
-After data preprocessing (cleaning, encoding categorical features, and scaling), the algorithm follows these steps:
 
-1. Initialize weights **W** and bias **b**
-2. Compute the linear combination  
+z = w·x + b
 
-z = W·X + b
-
-3. Apply the sigmoid function to convert `z` into a probability
-4. Use a threshold (usually **0.5**) to make predictions
-5. Compute loss and update parameters using **Gradient Descent**
+- Applies the sigmoid function to convert `z` to a probability (0–1)
+- Makes predictions using a threshold (typically 0.5)
+- Calculates loss and uses gradient descent to optimize weights
 
 ---
 
 ## Mathematical Model
 
-### Linear Model
+### Model Function
+
 
 z = W·X + b
 
 
 Where:
-- **W**: weight vector  
-- **X**: feature vector  
-- **b**: bias term  
+- **W**: Weight vector (initialized randomly)
+- **X**: Feature vector
+- **b**: Bias term (initialized randomly)
 
 ---
 
-##  Sigmoid Function
+## Sigmoid Function
 
-The sigmoid function maps any real value into the range **(0, 1)**:
 
 σ(z) = 1 / (1 + e^(-z))
 
 
-This output is interpreted as a **probability**.
+Converts any real number to range **(0, 1)**
 
 ---
 
-##  Loss Function (Binary Cross-Entropy)
+## Loss Function (for single example)
 
-For a single training example:
 
-Loss = -[ y log(ŷ) + (1 - y) log(1 - ŷ) ]
+Loss = -[y log(ŷ) + (1 - y) log(1 - ŷ)]
 
 
 Where:
-- **ŷ**: predicted probability
-- **y**: true label (0 or 1)
+- **ŷ**: Predicted probability
+- **y**: True label (0 or 1)
 
 ---
 
-##  Cost Function
+## Cost Function
 
-For `m` training examples:
 
-Cost = -(1/m) Σ [ y(i) log(ŷ(i)) + (1 - y(i)) log(1 - ŷ(i)) ]
+Cost = -(1/m) Σ [y⁽ⁱ⁾ log(ŷ⁽ⁱ⁾) + (1 - y⁽ⁱ⁾) log(1 – ŷ⁽ⁱ⁾)]
 
+
+- **m**: number of training examples
 
 ---
 
-##  Gradient Descent Optimization
+## Gradient Descent Updates
 
-Parameters are updated as follows:
 
 w = w - lr * dcost/dw
 b = b - lr * dcost/db
 
 
-Where:
-- **lr** is the learning rate (commonly `0.01`)
-- A large learning rate may cause **overshooting**
+- **lr**: Learning rate (typically small, e.g. 0.01)  
+If we let it big, we will have **overshooting** (we jump over the optimal point).
 
-### Gradients
+### Partial Derivatives
 
-dcost/dw = (1/m) Σ (ŷ(i) - y(i)) * x(i)
-dcost/db = (1/m) Σ (ŷ(i) - y(i))
+
+dcost/dw = (1/m) Σ (ŷ⁽ⁱ⁾ - y⁽ⁱ⁾) * x⁽ⁱ⁾
+dcost/db = (1/m) Σ (ŷ⁽ⁱ⁾ - y⁽ⁱ⁾)
 
 
 ---
 
-##  Practical Example
+## Practical Example
 
 ### Dataset
 
@@ -107,53 +106,94 @@ dcost/db = (1/m) Σ (ŷ(i) - y(i))
 
 ---
 
-##  Initial Parameters
-- w₁ = 0 (Tumor Size)
-- w₂ = 0 (Age)
-- b = 0
-- Learning rate = 0.01
+### Predictions Needed
+
+| Tumor Size (mm) | Age | Status |
+|-----------------|-----|--------|
+| 10              | 90  | ?      |
+| 5               | 29  | ?      |
+
+---
+
+## Initial Parameters
+
+- w₁ = 0 (weight for tumor size)
+- w₂ = 0 (weight for age)
+- b = 0 (bias)
+- Learning rate (lr) = 0.01
 - Threshold = 0.5
 
 ---
 
-##  Training Process
+## Step-by-Step Training
 
-During each epoch:
-1. Predict probabilities using current parameters
-2. Calculate loss
-3. Compute gradients
-4. Update weights and bias
+### Epoch 1
 
-With such a **small dataset (only 4 samples)**, the model cannot generalize well, which explains unstable or inaccurate predictions.
-
----
-
-##  Making Predictions
-
-After training, predictions are made as follows:
-
-ŷ = σ(W·X + b)
+**Example 1**
+- Features: x₁=5, x₂=80, y=0
+- ```
+  z = (0×5) + (0×80) + 0 = 0
 
 
-If:
-- `ŷ ≥ 0.5` → Class **1**
-- `ŷ < 0.5` → Class **0**
+ŷ = 0.5 → Predicted class = 1
 
----
+Loss ≈ 0.693
 
-##  Important Note
+Example 2
 
-This example is for **educational purposes only**.  
-In real-world scenarios, Logistic Regression requires:
-- Larger datasets
-- Feature scaling
-- Proper validation (train/test split)
+Features: x₁=6, x₂=10, y=1
 
----
+ŷ = 0.5 → Predicted class = 1
 
-## Final Words
+Loss ≈ 0.693
 
-Logistic Regression is simple yet powerful.  
-Understanding it **from scratch** builds a strong foundation for more advanced machine learning algorithms.
+Example 3
 
-> coding with love ❤️
+Features: x₁=5, x₂=20, y=1
+
+ŷ = 0.5 → Predicted class = 1
+
+Loss ≈ 0.693
+
+Example 4
+
+Features: x₁=15, x₂=20, y=0
+
+ŷ = 0.5 → Predicted class = 1
+
+Loss ≈ 0.693
+
+Cost (Epoch 1)
+Total cost = 0.693
+
+Epoch 2 (Updated Parameters)
+
+w₁ = 0.005477
+
+w₂ = -0.033122
+
+b = 0.003625
+
+Predictions and loss are recalculated, gradients are computed, and parameters are updated again.
+
+Making Predictions
+
+After training:
+
+For (10, 90)
+
+ŷ ≈ 0.0003 → Status = 0
+
+
+For (5, 29)
+
+ŷ ≈ 0.069 → Status = 0
+
+
+Because the data is just 4 records, the result is not good.
+
+Final Note
+
+The model would continue this process for many epochs until convergence.
+
+coding with love ❤️
