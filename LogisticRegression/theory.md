@@ -39,7 +39,7 @@ The partial derivatives simplify to:
     dcost/db = (1/m) Σ (ŷ⁽ⁱ⁾ - y⁽ⁱ⁾)
 Practical Example
 Dataset
-Tumor Size(mm)        Age    Status
+ Tumor Size(mm)        Age    Status
       5                80       0
       6                10       1
       5                20       1
@@ -156,6 +156,8 @@ Updated Parameters:
     • w₁ = 0.005477
     • w₂ = -0.033122
     • b = 0.003625
+
+
 
 Continue Training
 The model would continue this process for multiple epochs (typically hundreds or thousands) until convergence. Each epoch would:
